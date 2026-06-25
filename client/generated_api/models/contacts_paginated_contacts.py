@@ -29,14 +29,12 @@ class ContactsPaginatedContacts:
             limit (int | Unset):
             page (int | Unset):
             rows (list[ContactsListedContact] | Unset):
-            sort (str | Unset):
             total_pages (int | Unset):
      """
 
     limit: int | Unset = UNSET
     page: int | Unset = UNSET
     rows: list[ContactsListedContact] | Unset = UNSET
-    sort: str | Unset = UNSET
     total_pages: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -59,8 +57,6 @@ class ContactsPaginatedContacts:
 
 
 
-        sort = self.sort
-
         total_pages = self.total_pages
 
 
@@ -74,8 +70,6 @@ class ContactsPaginatedContacts:
             field_dict["page"] = page
         if rows is not UNSET:
             field_dict["rows"] = rows
-        if sort is not UNSET:
-            field_dict["sort"] = sort
         if total_pages is not UNSET:
             field_dict["total_pages"] = total_pages
 
@@ -103,15 +97,12 @@ class ContactsPaginatedContacts:
                 rows.append(rows_item)
 
 
-        sort = d.pop("sort", UNSET)
-
         total_pages = d.pop("total_pages", UNSET)
 
         contacts_paginated_contacts = cls(
             limit=limit,
             page=page,
             rows=rows,
-            sort=sort,
             total_pages=total_pages,
         )
 
